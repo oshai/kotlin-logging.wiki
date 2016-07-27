@@ -1,4 +1,4 @@
-Welcome to the kotlin-logging wiki!
+Welcome to the [kotlin-logging](https://github.com/kotlin-logging/kotlin-logging) wiki!
 
 ## Install
 
