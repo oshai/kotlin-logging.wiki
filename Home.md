@@ -1,6 +1,34 @@
 Welcome to the kotlin-logging wiki!
 
+## Install
+
+Add the below dependency to start using kotlin-logging.
+
+### Maven
+```
+<dependency>
+  <groupId>microutils</groupId>
+  <artifactId>kotlin.logging</artifactId>
+  <version>1.2</version>
+</dependency>
+```
+### Gradle
+```
+compile 'microutils:kotlin.logging:1.2'
+```
+
+**Important note:** kotlin-logging depends on slf4j-api, but it is also required to depend on a logging implementation in runtime. More details [here](http://saltnlight5.blogspot.co.il/2013/08/how-to-configure-slf4j-with-different.html).
+
 ## Getting started
+ 
+```Kotlin
+class FooWithLogging {
+    companion object: KLogging()
+    fun bar() {
+        logger.info("hello message")
+    }
+}
+```
 
 ## Usage
 
