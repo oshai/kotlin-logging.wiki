@@ -5,7 +5,7 @@ Welcome to the [kotlin-logging](https://github.com/kotlin-logging/kotlin-logging
 Add the below dependency to start using kotlin-logging.
 
 ### Maven
-```
+```xml
 <dependency>
   <groupId>microutils</groupId>
   <artifactId>kotlin.logging</artifactId>
@@ -13,7 +13,7 @@ Add the below dependency to start using kotlin-logging.
 </dependency>
 ```
 ### Gradle
-```
+```gradle
 compile 'microutils:kotlin.logging:1.2.1'
 ```
 
