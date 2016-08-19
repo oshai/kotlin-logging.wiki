@@ -7,14 +7,24 @@ Add the below dependency to start using kotlin-logging.
 ### Maven
 ```xml
 <dependency>
-  <groupId>microutils</groupId>
-  <artifactId>kotlin.logging</artifactId>
-  <version>1.2.1</version>
+  <groupId>io.github.microutils</groupId>
+  <artifactId>kotlin-logging</artifactId>
+  <version>1.3</version>
 </dependency>
+
+...
+
+<repositories>
+    <repository>
+      <id>central</id>
+      <name>bintray</name>
+      <url>http://jcenter.bintray.com</url>
+    </repository>
+  </repositories>
 ```
 ### Gradle
 ```gradle
-compile 'microutils:kotlin.logging:1.2.1'
+compile 'io.github.microutils:kotlin-logging:1.3'
 ```
 
 **Important note:** kotlin-logging depends on slf4j-api, but it is also required to depend on a logging implementation in runtime. More details [here](http://saltnlight5.blogspot.co.il/2013/08/how-to-configure-slf4j-with-different.html).
@@ -24,8 +34,9 @@ compile 'microutils:kotlin.logging:1.2.1'
 ```Kotlin
 class FooWithLogging {
     companion object: KLogging()
+    val message = "world"
     fun bar() {
-        logger.info("hello message")
+        logger.info{"hello $message"}
     }
 }
 ```
