@@ -15,12 +15,12 @@ Add the below dependency to start using kotlin-logging.
 ...
 
 <repositories>
-    <repository>
-      <id>central</id>
-      <name>bintray</name>
-      <url>http://jcenter.bintray.com</url>
-    </repository>
-  </repositories>
+  <repository>
+    <id>central</id>
+    <name>bintray</name>
+    <url>http://jcenter.bintray.com</url>
+  </repository>
+</repositories>
 ```
 ### Gradle
 ```gradle
