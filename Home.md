@@ -9,22 +9,12 @@ Add the below dependency to start using kotlin-logging.
 <dependency>
   <groupId>io.github.microutils</groupId>
   <artifactId>kotlin-logging</artifactId>
-  <version>1.3</version>
+  <version>1.3.2</version>
 </dependency>
 
-...
-
-<repositories>
-  <repository>
-    <id>central</id>
-    <name>bintray</name>
-    <url>http://jcenter.bintray.com</url>
-  </repository>
-</repositories>
-```
 ### Gradle
 ```gradle
-compile 'io.github.microutils:kotlin-logging:1.3'
+compile 'io.github.microutils:kotlin-logging:1.3.2'
 ```
 
 **Important note:** kotlin-logging depends on slf4j-api, but it is also required to depend on a logging implementation in runtime. More details [here](http://saltnlight5.blogspot.co.il/2013/08/how-to-configure-slf4j-with-different.html).
