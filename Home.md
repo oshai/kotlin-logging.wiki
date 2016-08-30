@@ -11,7 +11,7 @@ Add the below dependency to start using kotlin-logging.
   <artifactId>kotlin-logging</artifactId>
   <version>1.3.2</version>
 </dependency>
-
+```
 ### Gradle
 ```gradle
 compile 'io.github.microutils:kotlin-logging:1.3.2'
