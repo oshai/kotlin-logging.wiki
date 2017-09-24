@@ -7,50 +7,38 @@ kotlin-logging provides both:
 
 ## Install
 
-Add the below dependency to start using kotlin-logging.
+**Important note:** kotlin-logging depends on slf4j-api. In runtime, it is also required to depend on a logging implementation. More details [here](http://saltnlight5.blogspot.co.il/2013/08/how-to-configure-slf4j-with-different.html).
 
 ### Maven
 ```xml
 <dependency>
   <groupId>io.github.microutils</groupId>
   <artifactId>kotlin-logging</artifactId>
-  <version>1.4</version>
+  <version>1.4.6</version>
 </dependency>
 ```
+See full example in [kotlin-logging-example-maven](https://github.com/MicroUtils/kotlin-logging-example-maven).  
+
 ### Gradle
-```gradle
-compile 'io.github.microutils:kotlin-logging:1.4'
+```Groovy
+compile 'io.github.microutils:kotlin-logging:1.4.6'
 ```
 
-**Important note:** kotlin-logging depends on slf4j-api, but it is also required to depend on a logging implementation in runtime. More details [here](http://saltnlight5.blogspot.co.il/2013/08/how-to-configure-slf4j-with-different.html).
-
-## Getting started
- 
-```Kotlin
-class FooWithLogging {
-    companion object: KLogging()
-    val message = "world"
-    fun bar() {
-        logger.info{"hello $message"}
-    }
-}
-```
+Or alternatively, download jar from [github](https://github.com/MicroUtils/kotlin-logging/releases/latest) or [bintray](https://dl.bintray.com/microutils/kotlin-logging/io/github/microutils/kotlin-logging/) or [maven-central](http://repo1.maven.org/maven2/io/github/microutils/kotlin-logging/).
 
 ## Usage
 
-The recommended usage is to have the `Companion` object extends `KLogging()` and using the `logger` member in the class like that:
+## Obtaining a logger
+ 
+The preferred way to obtain a logger is as follows:
+```Kotlin
+// Place definition above class declaration, below imports, to make field static and accessible only within the file
+private val logger = KotlinLogging.logger {}
+```
+Another option (less recommended) is to is to have the `Companion` object extends `KLogging()`:
 ```Kotlin
 companion object: KLogging()
 ```
-Then using the `logger`:
-```Kotlin
-logger.info("hello message")
-```
-For sequences that are expected to be frequently used prefer lazy evaluated messages:
-```Kotlin
-logger.debug{"lazy evaluated $hello message"}
-```
-(String is inside a method and gets evaluated only if debug log level is enabled at runtime)
 
 In cases the `Companion` object already extending other class it is recommend to implement the `KLoggable` interface:
 ```Kotlin
@@ -59,7 +47,6 @@ companion object: Any(), KLoggable {
   ...
 }
 ```
-
 Other (less recommended) alternatives are:
 ```Kotlin
 companion object: Any(), KLoggable by NamedKLogging("com.MyClass")
@@ -68,8 +55,19 @@ Or implementing it as a non static member:
 ```Kotlin
 class ClassHasLogging: KLoggable {
     override val logger = logger()
-    fun test() {
-        logger.info{"hello message"}
-    }
 }
 ```
+all examples also available in [tests](https://github.com/MicroUtils/kotlin-logging/tree/master/src/test/kotlin/mu).
+
+## Usage of logger
+
+The most simple use is the same as with java logger:
+```Kotlin
+logger.info("hello message")
+```
+For sequences that are expected to be frequently used or costly prefer lazy evaluated messages:
+```Kotlin
+logger.debug { "lazy evaluated $hello message" }
+```
+(String is inside a method and gets evaluated only if debug log level is enabled at runtime)
+
