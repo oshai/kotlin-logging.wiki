@@ -34,7 +34,8 @@ Or alternatively, download jar from [github](https://github.com/MicroUtils/kotli
  
 The preferred way to obtain a logger is as follows:
 ```Kotlin
-// Place definition above class declaration, below imports, to make field static and accessible only within the file
+// Place definition above class declaration, below imports, 
+// to make field static and accessible only within the file
 private val logger = KotlinLogging.logger {}
 ```
 Another option (less recommended) is to is to have the `Companion` object extends `KLogging()`:
