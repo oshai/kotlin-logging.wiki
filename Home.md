@@ -65,9 +65,15 @@ The most simple use is the same as with java logger:
 ```Kotlin
 logger.info("hello message")
 ```
-For sequences that are expected to be frequently used or costly prefer lazy evaluated messages:
+For sequences that are expected to be frequently used or costly prefer lazily evaluated messages:
 ```Kotlin
 logger.debug { "lazy evaluated $hello message" }
 ```
 (String is inside a method and gets evaluated only if debug log level is enabled at runtime)
 
+When logging exceptions, it is also possible to use a lambda to calculate the attached message:
+```Kotlin
+logger.error(exception) { "a $fancy message about the $exception" }
+```
+
+The complete list of methods can be found in [KLogger](https://github.com/MicroUtils/kotlin-logging/blob/master/src/main/kotlin/mu/KLogger.kt) source code.
