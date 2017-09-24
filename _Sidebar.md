@@ -1,6 +1,6 @@
 * [Install](https://github.com/MicroUtils/kotlin-logging/wiki#install)
 
-  *  [Maven](https://github.com/MicroUtils/kotlin-logging/wiki#maven)
+  * [Maven](https://github.com/MicroUtils/kotlin-logging/wiki#maven)
   * [Gradle](https://github.com/MicroUtils/kotlin-logging/wiki#gradle)  
 
 * [Usage](https://github.com/MicroUtils/kotlin-logging/wiki#usage)
