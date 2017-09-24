@@ -1,4 +1,9 @@
-Welcome to the [kotlin-logging](https://github.com/MicroUtils/kotlin-logging) wiki!
+Welcome to the [kotlin-logging](https://github.com/MicroUtils/kotlin-logging) wiki!  
+
+kotlin-logging is a lightweight logging framework for Kotlin. A convenient and performant logging library wrapping slf4j with Kotlin extensions
+kotlin-logging provides both:
+* Idiomatic way to obtain a logger without the need to specify class name
+* Enhanced logging api that integrates fluently with Kotlin
 
 ## Install
 
