@@ -10,6 +10,7 @@ kotlin-logging provides both:
 **Important note:** kotlin-logging depends on slf4j-api. In runtime, it is also required to depend on a logging implementation. More details [here](http://saltnlight5.blogspot.co.il/2013/08/how-to-configure-slf4j-with-different.html).
 
 ### Maven
+
 ```xml
 <dependency>
   <groupId>io.github.microutils</groupId>
@@ -20,6 +21,7 @@ kotlin-logging provides both:
 See full example in [kotlin-logging-example-maven](https://github.com/MicroUtils/kotlin-logging-example-maven).  
 
 ### Gradle
+
 ```Groovy
 compile 'io.github.microutils:kotlin-logging:1.4.6'
 ```
@@ -28,7 +30,7 @@ Or alternatively, download jar from [github](https://github.com/MicroUtils/kotli
 
 ## Usage
 
-## Obtaining a logger
+### Obtaining a logger
  
 The preferred way to obtain a logger is as follows:
 ```Kotlin
@@ -59,7 +61,7 @@ class ClassHasLogging: KLoggable {
 ```
 all examples also available in [tests](https://github.com/MicroUtils/kotlin-logging/tree/master/src/test/kotlin/mu).
 
-## Usage of logger
+### Usage of logger
 
 The most simple use is the same as with java logger:
 ```Kotlin
