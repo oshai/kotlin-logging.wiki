@@ -74,7 +74,7 @@ logger.debug { "lazy evaluated $hello message" }
 ```
 (String is inside a method and gets evaluated only if debug log level is enabled at runtime)
 
-When logging exceptions, it is also possible to use a lambda to calculate the attached message:
+When logging exceptions, it is also possible to use a lambda expression to calculate the attached message:
 ```Kotlin
 logger.error(exception) { "a $fancy message about the $exception" }
 ```
