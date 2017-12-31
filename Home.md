@@ -15,7 +15,7 @@ kotlin-logging provides both:
 <dependency>
   <groupId>io.github.microutils</groupId>
   <artifactId>kotlin-logging</artifactId>
-  <version>1.4.6</version>
+  <version>1.4.9</version>
 </dependency>
 ```
 See full example in [kotlin-logging-example-maven](https://github.com/MicroUtils/kotlin-logging-example-maven).  
@@ -23,7 +23,7 @@ See full example in [kotlin-logging-example-maven](https://github.com/MicroUtils
 ### Gradle
 
 ```Groovy
-compile 'io.github.microutils:kotlin-logging:1.4.6'
+compile 'io.github.microutils:kotlin-logging:1.4.9'
 ```
 
 Or alternatively, download jar from [github](https://github.com/MicroUtils/kotlin-logging/releases/latest) or [bintray](https://dl.bintray.com/microutils/kotlin-logging/io/github/microutils/kotlin-logging/) or [maven-central](http://repo1.maven.org/maven2/io/github/microutils/kotlin-logging/).
@@ -36,6 +36,7 @@ The preferred way to obtain a logger is as follows:
 ```Kotlin
 // Place definition above class declaration, below imports, 
 // to make field static and accessible only within the file
+
 private val logger = KotlinLogging.logger {}
 ```
 Another option (less recommended) is to is to have the `Companion` object extends `KLogging()`:
@@ -72,7 +73,7 @@ For sequences that are expected to be frequently used or costly prefer lazily ev
 ```Kotlin
 logger.debug { "lazy evaluated $hello message" }
 ```
-(String is inside a method and gets evaluated only if debug log level is enabled at runtime)
+(Message is in lambda and gets evaluated only if debug log level is enabled at runtime)
 
 When logging exceptions, it is also possible to use a lambda expression to calculate the attached message:
 ```Kotlin
@@ -80,3 +81,30 @@ logger.error(exception) { "a $fancy message about the $exception" }
 ```
 
 The complete list of methods can be found in [KLogger](https://github.com/MicroUtils/kotlin-logging/blob/master/src/main/kotlin/mu/KLogger.kt) source code.
+
+## Mapped Diagnostic Context (MDC) Support
+MDC allows adding implicit context data such as user id to all log messages base on the caller thread. More details can be found on https://www.slf4j.org/manual.html#mdc.
+
+In `kotlin-logging` it is possible to set MDC properties to be used later in lambda that way:
+
+```kotlin
+import mu.withLoggingContext
+
+...
+
+withLoggingContext("userId" to userId) {
+  doSomething()
+}
+```
+Providing multiple values is also supported. See: [KotlinLoggingMDC](https://github.com/MicroUtils/kotlin-logging/blob/master/src/main/kotlin/mu/KotlinLoggingMDC.kt) source code.
+
+## FAQ
+
+### Q: Is method line reporting supported?
+
+A: Yes. More details here: https://github.com/MicroUtils/kotlin-logging/issues/11
+
+### Q: Are colored logs supported?
+
+A: As with other framework specific features it is supported and should be configured in the logging framework itself. More details here: https://github.com/MicroUtils/kotlin-logging/issues/24
+
