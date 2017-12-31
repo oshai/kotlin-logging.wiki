@@ -82,7 +82,7 @@ logger.error(exception) { "a $fancy message about the $exception" }
 
 The complete list of methods can be found in [KLogger](https://github.com/MicroUtils/kotlin-logging/blob/master/src/main/kotlin/mu/KLogger.kt) source code.
 
-## Mapped Diagnostic Context (MDC) Support
+### Mapped Diagnostic Context (MDC) Support
 MDC allows adding implicit context data such as user id to all log messages base on the caller thread. More details can be found on https://www.slf4j.org/manual.html#mdc.
 
 In `kotlin-logging` it is possible to set MDC properties to be used later in lambda that way:
