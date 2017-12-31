@@ -98,6 +98,16 @@ withLoggingContext("userId" to userId) {
 ```
 Providing multiple values is also supported. See: [KotlinLoggingMDC](https://github.com/MicroUtils/kotlin-logging/blob/master/src/main/kotlin/mu/KotlinLoggingMDC.kt) source code.
 
+### Getting the actual `Logger`
+
+In some cases it is essential to get the actual `Logger` to use its specific features. In such cases use the `underlyingLogger` property like that:
+
+```kotlin
+logger.underlyingLogger
+```
+
+More details and examples here: https://github.com/MicroUtils/kotlin-logging/issues/20
+
 ## FAQ
 
 ### Q: Is method line reporting supported?
