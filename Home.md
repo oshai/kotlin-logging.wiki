@@ -7,7 +7,7 @@ kotlin-logging provides both:
 
 ## Install
 
-**Important note:** kotlin-logging depends on slf4j-api. In runtime, it is also required to depend on a logging implementation. More details [here](http://saltnlight5.blogspot.co.il/2013/08/how-to-configure-slf4j-with-different.html).
+**Important note:** kotlin-logging depends on slf4j-api. At runtime, it is also required to depend on a logging implementation. More details [here](http://saltnlight5.blogspot.co.il/2013/08/how-to-configure-slf4j-with-different.html).
 
 ### Maven
 
@@ -15,7 +15,7 @@ kotlin-logging provides both:
 <dependency>
   <groupId>io.github.microutils</groupId>
   <artifactId>kotlin-logging</artifactId>
-  <version>1.4.9</version>
+  <version>1.5.5</version>
 </dependency>
 ```
 See full example in [kotlin-logging-example-maven](https://github.com/MicroUtils/kotlin-logging-example-maven).  
@@ -23,7 +23,7 @@ See full example in [kotlin-logging-example-maven](https://github.com/MicroUtils
 ### Gradle
 
 ```Groovy
-compile 'io.github.microutils:kotlin-logging:1.4.9'
+compile 'io.github.microutils:kotlin-logging:1.5.5'
 ```
 
 Or alternatively, download jar from [github](https://github.com/MicroUtils/kotlin-logging/releases/latest) or [bintray](https://dl.bintray.com/microutils/kotlin-logging/io/github/microutils/kotlin-logging/) or [maven-central](http://repo1.maven.org/maven2/io/github/microutils/kotlin-logging/).
@@ -44,7 +44,7 @@ Another option (less recommended) is to is to have the `Companion` object extend
 companion object: KLogging()
 ```
 
-In cases the `Companion` object already extending other class it is recommend to implement the `KLoggable` interface:
+In cases the `Companion` object already extending other class it is recommended to implement the `KLoggable` interface:
 ```Kotlin
 companion object: Any(), KLoggable {
   override val logger = logger()
@@ -85,7 +85,7 @@ The complete list of methods can be found in [KLogger](https://github.com/MicroU
 ### Mapped Diagnostic Context (MDC) Support
 MDC allows adding implicit context data such as user id to all log messages base on the caller thread. More details can be found on https://www.slf4j.org/manual.html#mdc.
 
-In `kotlin-logging` it is possible to set MDC properties to be used later in lambda that way:
+In `kotlin-logging` it is possible to set MDC properties to be used later in a lambda that way:
 
 ```kotlin
 import mu.withLoggingContext
@@ -100,7 +100,7 @@ Providing multiple values is also supported. See: [KotlinLoggingMDC](https://git
 
 ### Getting the actual `Logger`
 
-In some cases it is essential to get the actual `Logger` to use its specific features. In such cases use the `underlyingLogger` property like that:
+In some cases, it is essential to get the actual `Logger` to use its specific features. In such cases use the `underlyingLogger` property like that:
 
 ```kotlin
 logger.underlyingLogger
@@ -114,7 +114,7 @@ More details and examples here: https://github.com/MicroUtils/kotlin-logging/iss
 
 A: Yes. More details here: https://github.com/MicroUtils/kotlin-logging/issues/11
 
-### Q: Are colored logs supported?
+### Q: Are coloured logs supported?
 
 A: As with other framework specific features it is supported and should be configured in the logging framework itself. More details here: https://github.com/MicroUtils/kotlin-logging/issues/24
 
