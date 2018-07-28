@@ -11,3 +11,5 @@
   * [Getting the actual logger](https://github.com/MicroUtils/kotlin-logging/wiki#getting-the-actual-logger)
 
 * [Frequently Asked Questions](https://github.com/MicroUtils/kotlin-logging/wiki#faq)
+
+* [Multiplatform support](https://github.com/MicroUtils/kotlin-logging/wiki/Multiplatform-support)
