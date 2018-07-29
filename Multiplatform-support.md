@@ -1,14 +1,29 @@
 ## Modules
 kotlin-logging composed of 3 modules:
 
-* Common - kotlin-logging-common
-* JVM - kotlin-logging
-* JS - kotlin-logging-js
+* Common - artifact id: `kotlin-logging-common`
+* JVM - artifact id: `kotlin-logging`
+* JS - artifact id: `kotlin-logging-js`
+
+In order to include in gradle build file add the following dependency:
+```
+compile 'io.github.microutils:<artifact id>:<version>'
+```
 
 ## Common usage
-TBD
+Obtaining a logger is supported only by a field (no inheritance at the moment):
+```
+private val logger = KotlinLogging.logger {}
+```
+`KLogger` log messages support only lazy methods messages such as:
+```
+logger.info{ "Hello World!" }
+```
 
 ## JS usage
-TBD
-`KotlinLoggingLevel.LOG_LEVEL`
-
+All common interfaces and methods are supported.
+In addition, in order to define log level set field `KotlinLoggingLevel.LOG_LEVEL` during startup. For example:
+```
+KotlinLoggingLevel.LOG_LEVEL = KotlinLoggingLevel.DEBUG
+```
+* Default level is `INFO`
