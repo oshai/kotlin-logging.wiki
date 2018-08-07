@@ -15,7 +15,7 @@ kotlin-logging provides both:
 <dependency>
   <groupId>io.github.microutils</groupId>
   <artifactId>kotlin-logging</artifactId>
-  <version>1.5.6</version>
+  <version>1.5.9</version>
 </dependency>
 ```
 See full example in [kotlin-logging-example-maven](https://github.com/MicroUtils/kotlin-logging-example-maven).  
@@ -114,7 +114,7 @@ More details and examples here: https://github.com/MicroUtils/kotlin-logging/iss
 
 A: Yes. More details here: https://github.com/MicroUtils/kotlin-logging/issues/11
 
-### Q: Are coloured logs supported?
+### Q: Are colored logs supported?
 
 A: As with other framework specific features it is supported and should be configured in the logging framework itself. More details here: https://github.com/MicroUtils/kotlin-logging/issues/24
 
