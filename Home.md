@@ -1,4 +1,3 @@
-## Overview
 
 Welcome to the [kotlin-logging](https://github.com/MicroUtils/kotlin-logging) wiki!  
 
