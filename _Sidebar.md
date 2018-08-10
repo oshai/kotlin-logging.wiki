@@ -1,4 +1,4 @@
-* [Overview](https://github.com/MicroUtils/kotlin-logging/wiki#overview)
+* [Home](https://github.com/MicroUtils/kotlin-logging/wiki)
 * [Install](https://github.com/MicroUtils/kotlin-logging/wiki#install)
 
   * [Maven](https://github.com/MicroUtils/kotlin-logging/wiki#maven)
