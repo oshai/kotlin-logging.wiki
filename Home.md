@@ -62,7 +62,7 @@ class ClassHasLogging: KLoggable {
     override val logger = logger()
 }
 ```
-all examples also available in [tests](https://github.com/MicroUtils/kotlin-logging/tree/master/src/test/kotlin/mu).
+all examples also available in [tests](https://github.com/MicroUtils/kotlin-logging/tree/master/kotlin-logging-jvm/src/test/kotlin/mu).
 
 ### Usage of logger
 
