@@ -81,7 +81,7 @@ When logging exceptions, it is also possible to use a lambda expression to calcu
 logger.error(exception) { "a $fancy message about the $exception" }
 ```
 
-The complete list of methods can be found in [KLogger](https://github.com/MicroUtils/kotlin-logging/blob/master/src/main/kotlin/mu/KLogger.kt) source code.
+The complete list of methods can be found in [KLogger](https://github.com/MicroUtils/kotlin-logging/blob/master/kotlin-logging-jvm/src/main/kotlin/mu/KLogger.kt) source code.
 
 ### Mapped Diagnostic Context (MDC) Support
 MDC allows adding implicit context data such as user id to all log messages base on the caller thread. More details can be found on https://www.slf4j.org/manual.html#mdc.
@@ -97,7 +97,7 @@ withLoggingContext("userId" to userId) {
   doSomething()
 }
 ```
-Providing multiple values is also supported. See: [KotlinLoggingMDC](https://github.com/MicroUtils/kotlin-logging/blob/master/src/main/kotlin/mu/KotlinLoggingMDC.kt) source code.
+Providing multiple values is also supported. See: [KotlinLoggingMDC](https://github.com/MicroUtils/kotlin-logging/blob/master/kotlin-logging-jvm/src/main/kotlin/mu/KotlinLoggingMDC.kt) source code.
 
 ### Getting the actual `Logger`
 
