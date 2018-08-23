@@ -108,7 +108,8 @@ withLoggingContext("kotlin" to "the moon") {
   }
 }
 ```
-More details in [kotlinx-coroutines-slf4j](https://github.com/Kotlin/kotlinx.coroutines/blob/master/integration/kotlinx-coroutines-slf4j/README.md) 
+* In order to use it add the following additional dependency: `compile "org.jetbrains.kotlinx:kotlinx-coroutines-slf4j:<version>"`.
+More details in [kotlinx-coroutines-slf4j](https://github.com/Kotlin/kotlinx.coroutines/blob/master/integration/kotlinx-coroutines-slf4j/README.md). 
 
 ### Getting the actual `Logger`
 
