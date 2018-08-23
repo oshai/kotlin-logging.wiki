@@ -99,6 +99,17 @@ withLoggingContext("userId" to userId) {
 ```
 Providing multiple values is also supported. See: [KotlinLoggingMDC](https://github.com/MicroUtils/kotlin-logging/blob/master/kotlin-logging-jvm/src/main/kotlin/mu/KotlinLoggingMDC.kt) source code.
 
+#### MDC and threads/coroutines
+Under the hood, MDC uses ThreadLocal value to keep the content on the thread. When using thread pools or coroutines the data should be transported between the threads. Coroutines have support for it in the following way:
+```kotlin
+withLoggingContext("kotlin" to "the moon") {
+  launch(MDCContext()) {
+    logger.info { "..." }   // the MDC context will contain the mapping here
+  }
+}
+```
+More details in [kotlinx-coroutines-slf4j](https://github.com/Kotlin/kotlinx.coroutines/blob/master/integration/kotlinx-coroutines-slf4j/README.md) 
+
 ### Getting the actual `Logger`
 
 In some cases, it is essential to get the actual `Logger` to use its specific features. In such cases use the `underlyingLogger` property like that:
