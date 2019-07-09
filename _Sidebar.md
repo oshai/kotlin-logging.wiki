@@ -14,3 +14,5 @@
 * [Frequently Asked Questions](https://github.com/MicroUtils/kotlin-logging/wiki#faq)
 
 * [Multiplatform support](https://github.com/MicroUtils/kotlin-logging/wiki/Multiplatform-support)
+
+* [Coverage Reporting](https://github.com/MicroUtils/kotlin-logging/wiki/Coverage-reporting)
