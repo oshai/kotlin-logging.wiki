@@ -131,3 +131,10 @@ A: Yes. More details here: https://github.com/MicroUtils/kotlin-logging/issues/1
 
 A: As with other framework specific features it is supported and should be configured in the logging framework itself. More details here: https://github.com/MicroUtils/kotlin-logging/issues/24
 
+### Q: What is the minimal Gradle dependency that I need in order for kotlin-logging to work and print my messages?
+
+A: See below, versions might change:
+```
+implementation 'io.github.microutils:kotlin-logging:1.7.4'
+implementation 'org.slf4j:slf4j-simple:1.7.26'
+```
