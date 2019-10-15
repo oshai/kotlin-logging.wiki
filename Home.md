@@ -62,7 +62,7 @@ class ClassHasLogging: KLoggable {
     override val logger = logger()
 }
 ```
-all examples also available in [tests](https://github.com/MicroUtils/kotlin-logging/tree/master/kotlin-logging-jvm/src/test/kotlin/mu).
+all examples also available in [tests](https://github.com/MicroUtils/kotlin-logging/tree/master/src/jvmTest/kotlin/mu).
 
 ### Usage of logger
 
@@ -81,7 +81,7 @@ When logging exceptions, it is also possible to use a lambda expression to calcu
 logger.error(exception) { "a $fancy message about the $exception" }
 ```
 
-The complete list of methods can be found in [KLogger](https://github.com/MicroUtils/kotlin-logging/blob/master/kotlin-logging-jvm/src/main/kotlin/mu/KLogger.kt) source code.
+The complete list of methods can be found in [KLogger](https://github.com/MicroUtils/kotlin-logging/blob/master/src/jvmMain/kotlin/mu/KLogger.kt) source code.
 
 ### Mapped Diagnostic Context (MDC) Support
 MDC allows adding implicit context data such as user id to all log messages base on the caller thread. More details can be found on https://www.slf4j.org/manual.html#mdc.
@@ -97,7 +97,7 @@ withLoggingContext("userId" to userId) {
   doSomething()
 }
 ```
-Providing multiple values is also supported. See: [KotlinLoggingMDC](https://github.com/MicroUtils/kotlin-logging/blob/master/kotlin-logging-jvm/src/main/kotlin/mu/KotlinLoggingMDC.kt) source code.
+Providing multiple values is also supported. See: [KotlinLoggingMDC](https://github.com/MicroUtils/kotlin-logging/blob/master/src/jvmMain/kotlin/mu/KotlinLoggingMDC.kt) source code.
 
 #### MDC and threads/coroutines
 Under the hood, MDC uses ThreadLocal value to keep the content on the thread. When using thread pools or coroutines the data should be transported between the threads. Coroutines have support for it in the following way:
