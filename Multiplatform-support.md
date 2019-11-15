@@ -25,6 +25,6 @@ All common interfaces and methods are supported.
 In addition, in order to define log level set field `KotlinLoggingConfiguration.LOG_LEVEL` during startup.  
 For example:
 ```kotlin
-KotlinLoggingConfiguration.LOG_LEVEL = KotlinLoggingConfiguration.DEBUG
+KotlinLoggingConfiguration.LOG_LEVEL = KotlinLoggingLevel.DEBUG
 ```
 * Default level is `INFO`
