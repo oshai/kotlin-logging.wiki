@@ -138,3 +138,14 @@ A: See below, versions might change:
 implementation 'io.github.microutils:kotlin-logging:1.7.4'
 implementation 'org.slf4j:slf4j-simple:1.7.26'
 ```
+
+### Q: Android R8 seems corrupting the logger name, what can I do?
+
+A: In most cases the below setting for the logger should work:
+```kotlin
+companion object {
+    private val logger = KotlinLogging.logger {}
+}
+See more details in [#115](https://github.com/MicroUtils/kotlin-logging/issues/115).
+```
+
