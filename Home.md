@@ -146,6 +146,7 @@ A: In most cases the below setting for the logger should work:
 companion object {
     private val logger = KotlinLogging.logger {}
 }
-See more details in [#115](https://github.com/MicroUtils/kotlin-logging/issues/115).
 ```
+See more details in [#115](https://github.com/MicroUtils/kotlin-logging/issues/115).
+
 
