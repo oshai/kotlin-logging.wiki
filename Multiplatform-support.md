@@ -10,6 +10,10 @@ In order to include in gradle build file add the following dependency:
 compile 'io.github.microutils:<artifact id>:<version>'
 ```
 
+**A Note on Kotlin Native support:**  
+Experimental support for linux x68 exists, but artifacts are not published yet.  
+To track the status see [#45](https://github.com/MicroUtils/kotlin-logging/issues/45). 
+
 ## Common usage
 Obtaining a logger is supported only by a field (no inheritance at the moment):
 ```kotlin
