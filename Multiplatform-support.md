@@ -11,7 +11,7 @@ compile 'io.github.microutils:<artifact id>:<version>'
 ```
 
 **A Note on Kotlin Native support:**  
-Experimental support for linux x68 exists, but artifacts are not published yet.  
+Experimental support for `linux x64` exists, but artifacts are not published yet.  
 To track the status see [#45](https://github.com/MicroUtils/kotlin-logging/issues/45). 
 
 ## Common usage
