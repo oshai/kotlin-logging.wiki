@@ -1,18 +1,16 @@
 ## Modules
-kotlin-logging composed of 3 modules:
+As of version 2.0 kotlin-logging composed of the following modules:
 
-* Common - artifact id: `kotlin-logging-common`
-* JVM - artifact id: `kotlin-logging`
+* Common - artifact id: `kotlin-logging-metadata`
+* JVM - artifact id: `kotlin-logging-jvm`
 * JS - artifact id: `kotlin-logging-js`
+* Linux - artifact id: `kotlin-logging-linuxx64`
 
 In order to include in gradle build file add the following dependency:
 ```gradle
 compile 'io.github.microutils:<artifact id>:<version>'
 ```
-
-**A Note on Kotlin Native support:**  
-Experimental support for `linux x64` exists, but artifacts are not published yet.  
-To track the status see [#45](https://github.com/MicroUtils/kotlin-logging/issues/45). 
+* First supported version is 2.0.2.
 
 ## Common usage
 Obtaining a logger is supported only by a field (no inheritance at the moment):
@@ -30,5 +28,14 @@ In addition, in order to define log level set field `KotlinLoggingConfiguration.
 For example:
 ```kotlin
 KotlinLoggingConfiguration.LOG_LEVEL = KotlinLoggingLevel.DEBUG
+```
+* Default level is `INFO`
+
+## Linux usage
+All common interfaces and methods are supported.  
+In addition, in order to define log level set field `KotlinLoggingConfiguration.logLevel` during startup.  
+For example:
+```kotlin
+KotlinLoggingConfiguration.logLevel = KotlinLoggingLevel.DEBUG
 ```
 * Default level is `INFO`
