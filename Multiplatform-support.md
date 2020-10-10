@@ -1,7 +1,7 @@
 ## Modules
 As of version 2.0 kotlin-logging composed of the following modules:
 
-* Common - artifact id: `kotlin-logging-metadata`
+* Common - artifact id: `kotlin-logging`
 * JVM - artifact id: `kotlin-logging-jvm`
 * JS - artifact id: `kotlin-logging-js`
 * Linux - artifact id: `kotlin-logging-linuxx64`
@@ -11,6 +11,7 @@ In order to include in gradle build file add the following dependency:
 compile 'io.github.microutils:<artifact id>:<version>'
 ```
 * First supported version is 2.0.2.
+* It is sufficient to add the dependency on the common module.
 
 ## Common usage
 Obtaining a logger is supported only by a field (no inheritance at the moment):
