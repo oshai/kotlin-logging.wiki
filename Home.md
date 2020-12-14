@@ -149,4 +149,12 @@ companion object {
 ```
 See more details in [#115](https://github.com/MicroUtils/kotlin-logging/issues/115).
 
+### Q: What happen if an exception is thrown when creating a log message?
+
+A: By default it will log a message saying: `Log message invocation failed: ...`
+
+In JVM, it is possible to change it to throw an exception by adding system property to jvm args `-Dkotlin-logging.throwOnMessageError`
+
+More details on [#160](https://github.com/MicroUtils/kotlin-logging/issues/160).
+
 
