@@ -157,4 +157,26 @@ In JVM, it is possible to change it to throw an exception by adding system prope
 
 More details on [#160](https://github.com/MicroUtils/kotlin-logging/issues/160).
 
+### Q: How do I set the log level?
 
+A: Setting log level globally is done (for jvm projects / android) in the underlying logging framework (log4j, logbck etc').  
+
+An example how to do that for logback:
+```
+import ch.qos.logback.classic.Level
+import ch.qos.logback.classic.Logger
+
+var mu.KLogger.level
+    get() = (underlyingLogger as Logger).level
+    set(value) { (underlyingLogger as Logger).level = value }
+
+logger.level = Level.DEBUG
+logger.level //=> Level.DEBUG
+```
+Something similar can be done for log4j, see answers [here](https://stackoverflow.com/questions/10644687/set-log4j-log-level).
+
+For other platforms it can be set like that:
+```
+KotlinLoggingConfiguration.LOG_LEVEL = KotlinLoggingLevel.ERROR;
+```
+See dedicated [wiki](https://github.com/MicroUtils/kotlin-logging/wiki/Multiplatform-support) for that.
