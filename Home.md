@@ -180,3 +180,5 @@ For other platforms it can be set like that:
 KotlinLoggingConfiguration.LOG_LEVEL = KotlinLoggingLevel.ERROR;
 ```
 See dedicated [wiki](https://github.com/MicroUtils/kotlin-logging/wiki/Multiplatform-support) for that.
+
+And also more suggestions on [stackoverflow](https://stackoverflow.com/questions/43146977/how-to-configure-kotlin-logging-logger).
