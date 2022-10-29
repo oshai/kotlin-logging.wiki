@@ -134,7 +134,7 @@ A: As with other framework specific features it is supported and should be confi
 ### Q: What is the minimal Gradle dependency that I need in order for kotlin-logging to work and print my messages?
 
 A: See below, versions might change:
-```
+```groovy
 implementation 'io.github.microutils:kotlin-logging:1.7.4'
 implementation 'org.slf4j:slf4j-simple:1.7.26'
 ```
@@ -162,7 +162,7 @@ More details on [#160](https://github.com/MicroUtils/kotlin-logging/issues/160).
 A: Setting log level globally is done (for jvm projects / android) in the underlying logging framework (log4j, logbck etc').  
 
 An example how to do that for logback:
-```
+```kotlin
 import ch.qos.logback.classic.Level
 import ch.qos.logback.classic.Logger
 
@@ -176,7 +176,7 @@ logger.level //=> Level.DEBUG
 Something similar can be done for log4j, see answers [here](https://stackoverflow.com/questions/10644687/set-log4j-log-level).
 
 For other platforms it can be set like that:
-```
+```kotlin
 KotlinLoggingConfiguration.LOG_LEVEL = KotlinLoggingLevel.ERROR;
 ```
 See dedicated [wiki](https://github.com/MicroUtils/kotlin-logging/wiki/Multiplatform-support) for that.
