@@ -32,6 +32,14 @@ KotlinLoggingConfiguration.LOG_LEVEL = KotlinLoggingLevel.DEBUG
 ```
 * Default level is `INFO`
 
+In JS there are many settings (browsers, node) that works a bit differently for name resolution. It is also possible to configure
+logger name like this (since version 4):
+```
+class MyClass {
+  private val logger by KotlinLogging.logger()
+}
+```
+
 ## Linux usage
 All common interfaces and methods are supported.  
 In addition, in order to define log level set field `KotlinLoggingConfiguration.logLevel` during startup.  
