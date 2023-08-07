@@ -8,5 +8,5 @@ It is possible to exclude that from the report by adding an exclude configuratio
 
 More details on those issues:
 
-* https://github.com/MicroUtils/kotlin-logging/issues/68 
+* https://github.com/oshai/kotlin-logging/issues/68 
 * https://github.com/jacoco/jacoco/issues/903

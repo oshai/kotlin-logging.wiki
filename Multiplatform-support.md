@@ -8,7 +8,7 @@ As of version 2.0 kotlin-logging composed of the following modules:
 
 In order to include in gradle build file add the following dependency:
 ```gradle
-compile 'io.github.microutils:<artifact id>:<version>'
+compile 'io.github.oshai:<artifact id>:<version>'
 ```
 * First supported version is 2.0.2.
 * It is sufficient to add the dependency on the common module.
@@ -33,7 +33,7 @@ KotlinLoggingConfiguration.LOG_LEVEL = KotlinLoggingLevel.DEBUG
 * Default level is `INFO`
 
 In JS there are many settings (browsers, node) that works a bit differently for name resolution. It is also possible to configure
-logger name like this (since version 4):
+logger name like this (since version 5):
 ```
 class MyClass {
   private val logger by KotlinLogging.logger()

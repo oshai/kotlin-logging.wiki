@@ -16,7 +16,7 @@ kotlin-logging provides both:
 <dependency>
   <groupId>io.github.oshai</groupId>
   <artifactId>kotlin-logging-jvm</artifactId>
-  <version>4.0.0</version>
+  <version>5.0.0</version>
 </dependency>
 ```
 See full example in [kotlin-logging-example-maven](https://github.com/MicroUtils/kotlin-logging-example-maven).  
@@ -168,9 +168,11 @@ An example how to do that for logback:
 import ch.qos.logback.classic.Level
 import ch.qos.logback.classic.Logger
 
-var mu.KLogger.level
-    get() = (underlyingLogger as Logger).level
-    set(value) { (underlyingLogger as Logger).level = value }
+var slf4jLogger get() = (logger as DelegatingKLogger<org.slf4j.Logger>).underlyingLogger
+var logbackLogger get() = (slf4jLogger.underlyingLogger) as ch.qos.logback.classic.Logger
+var io.github.oshai.kotlinlogging.KLogger.level
+    get() = logbackLogger.level
+    set(value) { logbackLogger.level = value }
 
 logger.level = Level.DEBUG
 logger.level //=> Level.DEBUG
