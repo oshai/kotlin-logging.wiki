@@ -1,16 +1,19 @@
 ## Modules
-As of version 2.0 kotlin-logging composed of the following modules:
+As of version 2.0 kotlin-logging has multiplatfom support.
+It composed of various modules for the specific platform:
 
 * Common - artifact id: `kotlin-logging`
 * JVM - artifact id: `kotlin-logging-jvm`
 * JS - artifact id: `kotlin-logging-js`
 * Linux - artifact id: `kotlin-logging-linuxx64`
 
+Full list of modules can be found in: https://repo1.maven.org/maven2/io/github/oshai/
+
 In order to include in gradle build file add the following dependency:
 ```gradle
 compile 'io.github.oshai:<artifact id>:<version>'
 ```
-* First supported version is 2.0.2.
+* First supported version is 5.0.0 (for the new artifacts).
 * It is sufficient to add the dependency on the common module.
 
 ## Common usage
