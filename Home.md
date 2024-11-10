@@ -44,28 +44,7 @@ import io.github.oshai.kotlinlogging.KotlinLogging
 // to make field static and accessible only within the file
 private val logger = KotlinLogging.logger {}
 ```
-Another option (less recommended) is to have the `Companion` object extends `KLogging()`:
-```Kotlin
-companion object: KLogging()
-```
 
-In cases the `Companion` object already extending other class it is recommended to implement the `KLoggable` interface:
-```Kotlin
-companion object: Any(), KLoggable {
-  override val logger = logger()
-  ...
-}
-```
-Other (less recommended) alternatives are:
-```Kotlin
-companion object: Any(), KLoggable by NamedKLogging("com.MyClass")
-```
-Or implementing it as a non static member:
-```Kotlin
-class ClassHasLogging: KLoggable {
-    override val logger = logger()
-}
-```
 all examples also available in [tests](https://github.com/oshai/kotlin-logging/tree/master/src/jvmTest/kotlin/io/github/oshai/kotlinlogging).
 
 ### Usage of logger
