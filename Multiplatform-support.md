@@ -28,10 +28,10 @@ logger.info { "Hello World!" }
 
 ## JS usage
 All common interfaces and methods are supported.  
-In addition, in order to define log level set field `KotlinLoggingConfiguration.LOG_LEVEL` during startup.  
+In addition, in order to define log level set field `KotlinLoggingConfiguration.logLevel` during startup.  
 For example:
 ```kotlin
-KotlinLoggingConfiguration.LOG_LEVEL = KotlinLoggingLevel.DEBUG
+KotlinLoggingConfiguration.logLevel = Level.DEBUG
 ```
 * Default level is `INFO`
 
@@ -48,6 +48,6 @@ All common interfaces and methods are supported.
 In addition, in order to define log level set field `KotlinLoggingConfiguration.logLevel` during startup.  
 For example:
 ```kotlin
-KotlinLoggingConfiguration.logLevel = KotlinLoggingLevel.DEBUG
+KotlinLoggingConfiguration.logLevel = Level.DEBUG
 ```
 * Default level is `INFO`
