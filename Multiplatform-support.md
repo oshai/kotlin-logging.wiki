@@ -51,3 +51,38 @@ For example:
 KotlinLoggingConfiguration.logLevel = Level.DEBUG
 ```
 * Default level is `INFO`
+
+## Android Usage
+
+For Android only projects there are few options:
+- use Android module: `io.github.oshai:kotlin-logging-android`.
+- use the regular jvm artifact that redirect by default to slf4j (less recommended option).
+
+Note: Multiplatform projects will use the Android module by default (when multiplatform is configured).
+
+In `kotlin-logging-android` the current default is using slf4j. To use native android logging configure the following in main activity:
+
+```kotlin
+import io.github.oshai.kotlinlogging.KotlinLogging
+
+// this part should be configured only once in the app to use native android logging
+object Static {
+    init {
+        System.setProperty("kotlin-logging-to-android-native", "true")
+    }
+}
+private val static = Static
+
+// this should be configured in every class that uses logging
+private val logger = KotlinLogging.logger {}
+
+// then later in the code
+logger.info { "This is logging of - kotlin-logging" }
+```
+
+`slf4j-android` is deprecated and isn't published with slf4j 2. Instead it's possible to use: https://github.com/nomis/slf4j-android. Still, native android Log is recommended and might be the default in the future releases of kotlin-logging.
+
+Some more details: https://github.com/oshai/kotlin-logging/issues/359#issue-1891057213
+
+Example project: https://github.com/MicroUtils/kotlin-logging-example-android
+
