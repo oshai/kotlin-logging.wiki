@@ -96,11 +96,13 @@ More details in [kotlinx-coroutines-slf4j](https://github.com/Kotlin/kotlinx.cor
 
 ### Getting the actual `Logger`
 
-In some cases, it is essential to get the actual `Logger` to use its specific features. In such cases use the `underlyingLogger` property like that:
+In some cases, it is essential to get the actual `Logger` to use its specific features. In such cases use the `underlyingLogger` property like that (in platforms it's supported):
 
 ```kotlin
-logger.underlyingLogger
+(logger as? DelegatingKLogger)?.underlyingLogger
 ```
+
+DelegatingKLogger means kotlin-logging implementation is actually a facade delegating to other frameworks. Direct logger platforms does not support it.
 
 More details and examples here: https://github.com/oshai/kotlin-logging/issues/20
 
