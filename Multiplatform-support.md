@@ -6,6 +6,7 @@ It composed of various modules for the specific platform:
 * JVM - artifact id: `kotlin-logging-jvm`
 * JS - artifact id: `kotlin-logging-js`
 * Linux - artifact id: `kotlin-logging-linuxx64`
+* Ios - artifact id: `kotlin-logging-iosx64`
 
 Full list of modules can be found in: https://repo1.maven.org/maven2/io/github/oshai/
 
