@@ -142,6 +142,17 @@ In JVM, it is possible to change it to throw an exception by adding system prope
 
 More details on [#160](https://github.com/oshai/kotlin-logging/issues/160).
 
+### Q: Why does `KotlinLogging.logger {}` inside a nested or inner class use the outer class name on JVM?
+
+A: On JVM and Android, logger name resolution strips everything from the first `$` in the binary class name so lambdas and `Companion` objects resolve to the enclosing class. As a result, a logger declared inside a nested or inner class (or its companion object) gets the enclosing top-level class name.
+
+To use a separate logger name for a nested or inner class, pass the name explicitly:
+```kotlin
+private val logger = KotlinLogging.logger(Outer.Inner::class.java.name)
+// or: KotlinLogging.logger("package.Outer.Inner")
+```
+See [#495](https://github.com/oshai/kotlin-logging/issues/495) for details.
+
 ### Q: How do I set the log level?
 
 A: Setting log level globally is done (for jvm projects / android) in the underlying logging framework (log4j, logbck etc').  
