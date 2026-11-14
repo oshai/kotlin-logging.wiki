@@ -1,89 +1,101 @@
-## Modules
-As of version 2.0 kotlin-logging has multiplatfom support.
-It composed of various modules for the specific platform:
+## Installation (`commonMain`)
 
-* Common - artifact id: `kotlin-logging`
-* JVM - artifact id: `kotlin-logging-jvm`
-* JS - artifact id: `kotlin-logging-js`
-* Linux - artifact id: `kotlin-logging-linuxx64`
-* Ios - artifact id: `kotlin-logging-iosx64`
+In a Kotlin Multiplatform project, add `io.github.oshai:kotlin-logging` once in `commonMain` — Gradle automatically resolves the platform-specific artifact for each configured target:
 
-Full list of modules can be found in: https://repo1.maven.org/maven2/io/github/oshai/
-
-In order to include in gradle build file add the following dependency:
-```gradle
-compile 'io.github.oshai:<artifact id>:<version>'
-```
-* First supported version is 5.0.0 (for the new artifacts).
-* It is sufficient to add the dependency on the common module.
-
-## Common usage
-Obtaining a logger is supported only by a field (no inheritance at the moment):
 ```kotlin
-private val logger = KotlinLogging.logger {}
-```
-`KLogger` log messages support only lazy methods messages such as:
-```kotlin
-logger.info { "Hello World!" }
-```
-
-## JS usage
-All common interfaces and methods are supported.  
-In addition, in order to define log level set field `KotlinLoggingConfiguration.logLevel` during startup.  
-For example:
-```kotlin
-KotlinLoggingConfiguration.logLevel = Level.DEBUG
-```
-* Default level is `INFO`
-
-In JS there are many settings (browsers, node) that works a bit differently for name resolution. It is also possible to configure
-logger name like this (since version 5):
-```
-class MyClass {
-  private val logger by KotlinLogging.logger()
+kotlin {
+    sourceSets {
+        commonMain.dependencies {
+            implementation("io.github.oshai:kotlin-logging:8.0.7")
+        }
+    }
 }
 ```
 
-## Linux usage
-All common interfaces and methods are supported.  
-In addition, in order to define log level set field `KotlinLoggingConfiguration.logLevel` during startup.  
-For example:
-```kotlin
-KotlinLoggingConfiguration.logLevel = Level.DEBUG
+Or with a Gradle Version Catalog (`gradle/libs.versions.toml`):
+
+```toml
+[versions]
+kotlin-logging = "8.0.7"
+
+[libraries]
+kotlin-logging = { module = "io.github.oshai:kotlin-logging", version.ref = "kotlin-logging" }
 ```
-* Default level is `INFO`
 
-## Android Usage
+All published target artifacts can be browsed on [Maven Central](https://repo1.maven.org/maven2/io/github/oshai/).
 
-For Android only projects there are few options:
-- use Android module: `io.github.oshai:kotlin-logging-android`.
-- use the regular jvm artifact that redirect by default to slf4j (less recommended option).
+## Supported Targets
 
-Note: Multiplatform projects will use the Android module by default (when multiplatform is configured).
+`kotlin-logging` `8.x` publishes targets across the following Kotlin Multiplatform families:
 
-In `kotlin-logging-android` the current default is using slf4j. To use native android logging configure the following in main activity:
+* **JVM** (`jvm`) & **Android** (`androidTarget` — `release` & `debug` variants; defaults to SLF4J)
+* **JavaScript** (`js` — Browser & Node.js)
+* **WebAssembly** (`wasmJs` Browser & `wasmWasi` Node.js)
+* **Linux** (`linuxX64`, `linuxArm64`) & **Windows** (`mingwX64`)
+* **Apple / Darwin** (`macosArm64`, `macosX64`, `iosArm64`, `iosSimulatorArm64`, `iosX64`, `watchosArm32`, `watchosArm64`, `watchosDeviceArm64`, `watchosX64`, `watchosSimulatorArm64`, `tvosArm64`, `tvosX64`, `tvosSimulatorArm64` — backed by native Apple `os_log` via `DarwinLoggerFactory`)
+* **Android Native** (`androidNativeArm32`, `androidNativeArm64`, `androidNativeX86`, `androidNativeX64`)
+
+## Common Usage
+
+Obtain a logger in `commonMain` using `KotlinLogging.logger {}` (or an explicit logger name):
 
 ```kotlin
 import io.github.oshai.kotlinlogging.KotlinLogging
 
-// this part should be configured only once in the app to use native android logging
-object Static {
-    init {
-        System.setProperty("kotlin-logging-to-android-native", "true")
-    }
-}
-private val static = Static
-
-// this should be configured in every class that uses logging
 private val logger = KotlinLogging.logger {}
-
-// then later in the code
-logger.info { "This is logging of - kotlin-logging" }
 ```
 
-`slf4j-android` is deprecated and isn't published with slf4j 2. Instead it's possible to use: https://github.com/nomis/slf4j-android. Still, native android Log is recommended and might be the default in the future releases of kotlin-logging.
+Log messages using lazy `{}` lambdas or the fluent `at<Level> { ... }` builder API:
 
-Some more details: https://github.com/oshai/kotlin-logging/issues/359#issue-1891057213
+```kotlin
+logger.info { "Hello Multiplatform!" }
+logger.error(exception) { "Operation failed" }
+```
 
-Example project: https://github.com/MicroUtils/kotlin-logging-example-android
+## Configuring Log Level (JS, Wasm, Linux, Windows, Android Native)
 
+Targets backed by `DirectLoggerFactory` (the default on JavaScript, `wasmJs`, `wasmWasi`, Linux, Windows, and Android Native) configure log level, formatter, and appender via `KotlinLoggingConfiguration.direct` (accessible from `commonMain` since `8.0.0`):
+
+```kotlin
+import io.github.oshai.kotlinlogging.KotlinLoggingConfiguration
+import io.github.oshai.kotlinlogging.Level
+
+KotlinLoggingConfiguration.direct.logLevel = Level.DEBUG // default is Level.INFO
+```
+
+*(Note: In versions `5.x`–`7.x`, this was configured via `KotlinLoggingConfiguration.logLevel = Level.DEBUG`, which moved under `KotlinLoggingConfiguration.direct.logLevel` in `8.0.0`.)*
+
+### Apple / Darwin (`os_log`)
+
+Apple / Darwin targets use `DarwinLoggerFactory` (Apple Unified Logging `os_log`) by default, where filtering is managed by the OS logging subsystem (`Console.app` / `log stream`). In `darwinMain`, you can optionally customize `KotlinLoggingConfiguration.subsystem` and `KotlinLoggingConfiguration.category` (`AtomicReference<String?>`), or switch `KotlinLoggingConfiguration.loggerFactory = DirectLoggerFactory` to route output through `KotlinLoggingConfiguration.direct`.
+
+### JavaScript Logger Name Delegation
+
+In Kotlin/JS (`jsMain`), stack-trace-based name resolution behaves differently across browsers, Node.js, and bundlers. Inside classes in `jsMain`, you can also obtain a logger via property delegation:
+
+```kotlin
+class MyClass {
+    private val logger by KotlinLogging.logger()
+}
+```
+
+## Android Usage
+
+For Android-only projects, depend on `io.github.oshai:kotlin-logging-android:8.0.7` (multiplatform projects resolve the Android variant automatically from `io.github.oshai:kotlin-logging:8.0.7`).
+
+By default, `kotlin-logging-android` delegates to SLF4J. Because upstream `org.slf4j:slf4j-android` was not updated for SLF4J 2.x, you can either use [nomis/slf4j-android](https://github.com/nomis/slf4j-android) or enable native Android `android.util.Log` before initializing loggers:
+
+```kotlin
+import io.github.oshai.kotlinlogging.KotlinLogging
+
+// Configure once at application startup before any logger is initialized:
+System.setProperty("kotlin-logging-to-android-native", "true")
+
+// Then obtain and use loggers as usual:
+private val logger = KotlinLogging.logger {}
+logger.info { "Logging via native android.util.Log" }
+```
+
+More details:
+* [#359](https://github.com/oshai/kotlin-logging/issues/359#issue-1891057213)
+* Example project: [kotlin-logging-example-android](https://github.com/MicroUtils/kotlin-logging-example-android)
